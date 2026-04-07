@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Data Generation
 
-- [ ] **DATA-01**: User sees a synthetic price series generated via geometric Brownian motion on app load
-- [ ] **DATA-02**: User can regenerate new random price data with a single button click
-- [ ] **DATA-03**: User can adjust GBM parameters (drift, volatility, data length) via sliders
-- [ ] **DATA-04**: User can select market regime presets (Bull, Bear, Choppy) that set GBM parameters
+- [x] **DATA-01**: User sees a synthetic price series generated via geometric Brownian motion on app load
+- [x] **DATA-02**: User can regenerate new random price data with a single button click
+- [x] **DATA-03**: User can adjust GBM parameters (drift, volatility, data length) via sliders
+- [x] **DATA-04**: User can select market regime presets (Bull, Bear, Choppy) that set GBM parameters
 
 ### Strategies
 
@@ -34,8 +34,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Controls & Layout
 
-- [ ] **CTRL-01**: Left sidebar contains all strategy configuration (parameter sliders, number inputs, toggles)
-- [ ] **CTRL-02**: Main area displays price chart, equity curves chart, and stats table
+- [x] **CTRL-01**: Left sidebar contains all strategy configuration (parameter sliders, number inputs, toggles)
+- [x] **CTRL-02**: Main area displays price chart, equity curves chart, and stats table
 - [ ] **CTRL-03**: Changing any parameter triggers immediate re-backtest with no submit button
 
 ## v2 Requirements
@@ -77,10 +77,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
+| DATA-04 | Phase 1 | Complete |
 | STRT-01 | Phase 2 | Pending |
 | STRT-02 | Phase 2 | Pending |
 | STRT-03 | Phase 2 | Pending |
@@ -90,8 +90,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VIS-02 | Phase 3 | Pending |
 | VIS-03 | Phase 3 | Pending |
 | STAT-01 | Phase 3 | Pending |
-| CTRL-01 | Phase 1 | Pending |
-| CTRL-02 | Phase 1 | Pending |
+| CTRL-01 | Phase 1 | Complete |
+| CTRL-02 | Phase 1 | Complete |
 | CTRL-03 | Phase 2 | Pending |
 
 **Coverage:**

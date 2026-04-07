@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Left sidebar and main content area are visible and correctly laid out at desktop width
 **Plans**: 2 plans
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffolding, GBM data engine, TypeScript types, and Zustand store
+- [x] 01-01-PLAN.md — Project scaffolding, GBM data engine, TypeScript types, and Zustand store
 - [ ] 01-02-PLAN.md — Dashboard UI: layout shell, sidebar controls, price chart, and full wiring
 **UI hint**: yes
 
@@ -65,6 +65,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planned | - |
+| 1. Foundation | 1/2 | In Progress | - |
 | 2. Strategy Engine | 0/TBD | Not started | - |
 | 3. Visualization & Stats | 0/TBD | Not started | - |
