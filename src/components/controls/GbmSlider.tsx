@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import * as Slider from '@radix-ui/react-slider'
 import { useStore } from '../../store'
 import type { GbmParams } from '../../types'
@@ -13,12 +14,19 @@ interface GbmSliderProps {
 export function GbmSlider({ label, paramKey, min, max, step }: GbmSliderProps) {
   const value = useStore((s) => s.gbmParams[paramKey]) as number
   const setGbmParam = useStore((s) => s.setGbmParam)
+  const [inputValue, setInputValue] = useState(String(value))
 
-  const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const parsed = parseFloat(e.target.value)
+  useEffect(() => {
+    setInputValue(String(value))
+  }, [value])
+
+  const commitInput = () => {
+    const parsed = parseFloat(inputValue)
     if (!Number.isNaN(parsed)) {
       const clamped = Math.min(max, Math.max(min, parsed))
       setGbmParam(paramKey, clamped)
+    } else {
+      setInputValue(String(value))
     }
   }
 
@@ -28,11 +36,13 @@ export function GbmSlider({ label, paramKey, min, max, step }: GbmSliderProps) {
         <label className="text-sm text-gray-400">{label}</label>
         <input
           type="number"
-          value={value}
+          value={inputValue}
           min={min}
           max={max}
           step={step}
-          onChange={handleNumberInput}
+          onChange={(e) => setInputValue(e.target.value)}
+          onBlur={commitInput}
+          onKeyDown={(e) => { if (e.key === 'Enter') commitInput() }}
           className="w-20 bg-gray-800 border border-gray-700 focus:border-blue-500 focus:outline-none rounded px-2 py-0.5 text-sm text-right text-gray-50"
         />
       </div>
