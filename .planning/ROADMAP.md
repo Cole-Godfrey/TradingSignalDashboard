@@ -28,7 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User adjusts drift, volatility, or data length sliders and the price series updates
   4. User selects a market regime preset (Bull, Bear, Choppy) and the GBM parameters change accordingly
   5. Left sidebar and main content area are visible and correctly laid out at desktop width
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffolding, GBM data engine, TypeScript types, and Zustand store
+- [ ] 01-02-PLAN.md — Dashboard UI: layout shell, sidebar controls, price chart, and full wiring
 **UI hint**: yes
 
 ### Phase 2: Strategy Engine
@@ -62,6 +65,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/2 | Planned | - |
 | 2. Strategy Engine | 0/TBD | Not started | - |
 | 3. Visualization & Stats | 0/TBD | Not started | - |
