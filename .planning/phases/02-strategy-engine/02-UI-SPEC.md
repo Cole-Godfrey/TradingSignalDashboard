@@ -57,9 +57,11 @@ All values sourced from Phase 1 codebase. No new sizes or weights are introduced
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 14px (text-sm) | 400 (normal) | 1.5 | Slider labels, number inputs, toggle labels, parameter names |
-| Label | 12px (text-xs) | 500 (medium) | 1.4 | Regime preset buttons, secondary metadata |
+| Label | 12px (text-xs) | 400 (normal) | 1.4 | Regime preset buttons, secondary metadata |
 | Heading | 16px (text-base) | 600 (semibold) | 1.25 | Section headers ("Market Data", "Regime Preset", "Strategies") |
 | Display | — | — | — | Not used in Phase 2 (sidebar-only phase) |
+
+Two weights in use: 400 (normal) covers Body and Label; 600 (semibold) covers Heading. Label text at 12px is visually differentiated from 14px Body by size alone — no intermediate weight is needed.
 
 Color pairings (sourced from Phase 1):
 - Section headers: `text-gray-50` (white-ish, high contrast)
@@ -95,11 +97,11 @@ Accent reserved for (explicit list):
 
 Three distinct colors for strategy chart line identity (from RESEARCH.md `§Strategy Color Assignments`, chosen for dark-theme contrast and mutual distinctiveness):
 
-| Strategy | Color Name | Hex | Tailwind Equivalent |
-|----------|-----------|-----|---------------------|
-| MA Crossover | blue-500 | `#3b82f6` | `blue-500` |
-| RSI | purple-500 | `#a855f7` | `purple-500` |
-| Momentum | orange-500 | `#f97316` | `orange-500` |
+| Strategy | Color Name | Hex | Tailwind Equivalent | Note |
+|----------|-----------|-----|---------------------|------|
+| MA Crossover | blue-500 | `#3b82f6` | `blue-500` | Intentional shared hue with the accent color. Phase 3 chart implementation must verify the MA Crossover line does not visually merge with focus rings or the active toggle pill at small sizes — use a slightly different shade or line weight if conflict is detected. |
+| RSI | purple-500 | `#a855f7` | `purple-500` | |
+| Momentum | orange-500 | `#f97316` | `orange-500` | |
 
 These colors appear on the 8px color dot in each strategy section header (D-04). They foreshadow the chart line colors in Phase 3.
 
@@ -129,6 +131,8 @@ Body padding: `px-3 pt-2 pb-3`. Background: `bg-gray-800/50` (slight differentia
 Section border: `border border-gray-700 rounded`.
 
 **Collapse animation:** CSS `overflow-hidden` with `max-height` transition, 150ms ease-out. Keeps animation lightweight without a motion library.
+
+**Focal point:** The toggle pill in its ON state (blue-500 background) is the primary visual status signal in each StrategySection header row — it is the first element the eye reads to determine whether a strategy is active. The color dot is decorative and secondary; it encodes strategy identity (which strategy) not strategy status (on/off). The strategy name in `text-gray-50` is the tertiary read. This hierarchy means: toggle pill color → name → dot color, in that scan order.
 
 ### StrategyToggle (D-03)
 
@@ -297,3 +301,6 @@ No third-party registries. No new UI component packages needed.
 | Strategy ordering (MA → RSI → Momentum) | Claude's Discretion (most-to-least common) |
 | Collapse animation (max-height, 150ms) | Claude's Discretion |
 | No @radix-ui/react-switch | RESEARCH.md Pattern 8, A4 assumption |
+| Label weight changed from 500 to 400 | UI-SPEC revision — checker flagged 3-weight violation; 12px size differentiates Label from 14px Body without intermediate weight |
+| MA Crossover blue-500 shared-hue note | UI-SPEC revision — checker recommendation; Phase 3 implementation must verify against focus ring / toggle pill conflict |
+| StrategySection focal point declaration | UI-SPEC revision — checker recommendation; toggle pill ON state is primary status signal, color dot is decorative/secondary |
