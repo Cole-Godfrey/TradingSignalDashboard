@@ -16,11 +16,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Strategies
 
-- [ ] **STRT-01**: User can run MA crossover strategy with configurable fast/slow period parameters
-- [ ] **STRT-02**: User can run RSI strategy with configurable period and overbought/oversold thresholds
-- [ ] **STRT-03**: User can run momentum strategy with configurable lookback period and threshold
-- [ ] **STRT-04**: Strategy engine uses a pluggable interface so new strategies can be added without modifying core logic
-- [ ] **STRT-05**: User can enable/disable individual strategies via toggles
+- [x] **STRT-01**: User can run MA crossover strategy with configurable fast/slow period parameters
+- [x] **STRT-02**: User can run RSI strategy with configurable period and overbought/oversold thresholds
+- [x] **STRT-03**: User can run momentum strategy with configurable lookback period and threshold
+- [x] **STRT-04**: Strategy engine uses a pluggable interface so new strategies can be added without modifying core logic
+- [x] **STRT-05**: User can enable/disable individual strategies via toggles
 
 ### Visualization
 
@@ -36,7 +36,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CTRL-01**: Left sidebar contains all strategy configuration (parameter sliders, number inputs, toggles)
 - [x] **CTRL-02**: Main area displays price chart, equity curves chart, and stats table
-- [ ] **CTRL-03**: Changing any parameter triggers immediate re-backtest with no submit button
+- [x] **CTRL-03**: Changing any parameter triggers immediate re-backtest with no submit button
 
 ## v2 Requirements
 
@@ -81,18 +81,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 1 | Complete |
 | DATA-04 | Phase 1 | Complete |
-| STRT-01 | Phase 2 | Pending |
-| STRT-02 | Phase 2 | Pending |
-| STRT-03 | Phase 2 | Pending |
-| STRT-04 | Phase 2 | Pending |
-| STRT-05 | Phase 2 | Pending |
+| STRT-01 | Phase 2 | Complete |
+| STRT-02 | Phase 2 | Complete |
+| STRT-03 | Phase 2 | Complete |
+| STRT-04 | Phase 2 | Complete |
+| STRT-05 | Phase 2 | Complete |
 | VIS-01 | Phase 3 | Pending |
 | VIS-02 | Phase 3 | Pending |
 | VIS-03 | Phase 3 | Pending |
 | STAT-01 | Phase 3 | Pending |
 | CTRL-01 | Phase 1 | Complete |
 | CTRL-02 | Phase 1 | Complete |
-| CTRL-03 | Phase 2 | Pending |
+| CTRL-03 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 16 total
