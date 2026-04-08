@@ -11,3 +11,5 @@ export interface PricePoint {
 }
 
 export type MarketRegime = 'bull' | 'bear' | 'choppy'
+
+export * from '../lib/strategies/types'
