@@ -5,14 +5,18 @@ import type { GbmParams } from '../../types'
 
 interface GbmSliderProps {
   label: string
-  paramKey: keyof GbmParams
+  paramKey?: keyof GbmParams
+  value?: number
+  onChange?: (val: number) => void
   min: number
   max: number
   step: number
 }
 
-export function GbmSlider({ label, paramKey, min, max, step }: GbmSliderProps) {
-  const value = useStore((s) => s.gbmParams[paramKey]) as number
+export function GbmSlider({ label, paramKey, value: externalValue, onChange, min, max, step }: GbmSliderProps) {
+  const gbmValue = useStore((s) => paramKey ? s.gbmParams[paramKey] : undefined) as number | undefined
+  const value = externalValue !== undefined ? externalValue : (gbmValue ?? 0)
+  
   const setGbmParam = useStore((s) => s.setGbmParam)
   const [inputValue, setInputValue] = useState(String(value))
 
@@ -24,7 +28,11 @@ export function GbmSlider({ label, paramKey, min, max, step }: GbmSliderProps) {
     const parsed = parseFloat(inputValue)
     if (!Number.isNaN(parsed)) {
       const clamped = Math.min(max, Math.max(min, parsed))
-      setGbmParam(paramKey, clamped)
+      if (onChange) {
+        onChange(clamped)
+      } else if (paramKey) {
+        setGbmParam(paramKey, clamped)
+      }
     } else {
       setInputValue(String(value))
     }
@@ -51,7 +59,10 @@ export function GbmSlider({ label, paramKey, min, max, step }: GbmSliderProps) {
         max={max}
         step={step}
         value={[value]}
-        onValueChange={([v]) => setGbmParam(paramKey, v)}
+        onValueChange={([v]) => {
+          if (onChange) onChange(v)
+          else if (paramKey) setGbmParam(paramKey, v)
+        }}
         className="relative flex items-center h-5 w-full touch-none select-none"
         aria-label={label}
       >
