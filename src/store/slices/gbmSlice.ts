@@ -2,6 +2,8 @@ import type { StateCreator } from 'zustand'
 import type { GbmParams, MarketRegime, PricePoint } from '../../types'
 import { generateGbm } from '../../lib/gbm'
 
+import type { FullStore } from '../index'
+
 export interface GbmSlice {
   gbmParams: GbmParams
   priceData: PricePoint[]
@@ -24,7 +26,7 @@ const DEFAULT_PARAMS: GbmParams = {
   length: 500,
 }
 
-export const createGbmSlice: StateCreator<GbmSlice> = (set, get) => ({
+export const createGbmSlice: StateCreator<FullStore, [], [], GbmSlice> = (set, get) => ({
   gbmParams: DEFAULT_PARAMS,
   priceData: generateGbm(DEFAULT_PARAMS), // DATA-01: generated on init
   activePreset: null,
@@ -36,6 +38,7 @@ export const createGbmSlice: StateCreator<GbmSlice> = (set, get) => ({
       priceData: generateGbm(next),
       activePreset: null, // D-08: clears preset on manual slider edit
     })
+    get().runAllBacktests()
   },
 
   applyPreset: (preset) => {
@@ -45,9 +48,11 @@ export const createGbmSlice: StateCreator<GbmSlice> = (set, get) => ({
       priceData: generateGbm(next),
       activePreset: preset, // D-06/D-07: highlights the selected preset button
     })
+    get().runAllBacktests()
   },
 
   regenerate: () => {
     set({ priceData: generateGbm(get().gbmParams) }) // DATA-02: fresh random
+    get().runAllBacktests()
   },
 })

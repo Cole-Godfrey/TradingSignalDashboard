@@ -1,4 +1,4 @@
-import { BacktestResult, StrategyFn, Trade } from './types'
+import type { BacktestResult, StrategyFn, Trade } from './types'
 import { computeSharpe, computeMaxDrawdown } from '../metrics'
 
 export function runBacktest(
